@@ -1,6 +1,6 @@
-# 🛡️ CTF Writeup — Takeoff
+# CTF Writeup — Takeoff
 
-## 📌 Overview
+## Overview
 
 * Platform: Hack The Box (HTB)
 * Difficulty: Hard
@@ -11,7 +11,7 @@ The target, **Takeoff**, hosts an airline booking web application ("HTB Airways 
 
 ---
 
-## 🔍 Enumeration
+## Enumeration
 
 ### 1. Initial Reconnaissance
 
@@ -74,7 +74,7 @@ The full booking flow (**Search → Select Seat → Payment → Ticket**) was th
 
 ---
 
-## 💥 Exploitation
+## Exploitation
 
 ### Vulnerability 1: Server-Side Template Injection (SSTI)
 
@@ -210,7 +210,7 @@ python3 -c 'import pty;pty.spawn("/bin/bash")'
 
 ---
 
-## 🔓 Privilege Escalation
+## Privilege Escalation
 
 ### Local Enumeration
 
@@ -370,7 +370,7 @@ flowchart TD
 
 ---
 
-## 🧠 Lessons Learned
+## Lessons Learned
 
 * Go's `text/template`/`html/template` has a distinctive evaluation fingerprint (`{{ . }}` reflecting struct pointers) that differs from common SSTI payload sets (Jinja2/Twig/ERB); when standard payload lists fail, identifying the backend language/framework first narrows the correct syntax quickly.
 * Custom template helper functions (like `.File`) are a common source of unintended file-read primitives in template engines that otherwise block arbitrary code execution by design — SSTI mitigation should include auditing every function exposed to the template context, not just blocking eval-style syntax.
@@ -382,7 +382,7 @@ flowchart TD
 
 ---
 
-## 🧩 Tools Used
+## Tools Used
 
 * RustScan
 * ffuf
@@ -395,7 +395,7 @@ flowchart TD
 
 ---
 
-## ⚠️ Notes
+##  Notes
 
 * Flags are intentionally omitted (`[USER_FLAG]`, `[ROOT_FLAG]`) — see Editor's Notes below for the recovered plaintext flags found in the raw notes, pending confirmation before publishing.
 * This writeup focuses on methodology and learning.
